@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #06080F;
+  --deep: #0B0D14;
+  --surface: #121520;
+  --elevate: #1A1D2B;
+  --border: #252A3D;
+  --ink: #F0EDE8;
+  --ink-soft: #B8BCC8;
+  --ink-muted: #6A6F80;
+}
+
+[data-theme="light"] {
+  --void: #F7F3EC;
+  --deep: #FDFAF5;
+  --surface: #FFFFFF;
+  --elevate: #FAF6EF;
+  --border: #E8E0D4;
+  --ink: #2D2A26;
+  --ink-soft: #6B665E;
+  --ink-muted: #9E978D;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--void);
+  color: var(--ink);
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif-sc {
+  font-family: 'Noto Serif SC', serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+/* Textarea resize none */
+textarea {
+  resize: none;
+  background-color: var(--elevate);
+  color: var(--ink);
+}
+
+input, textarea, select {
+  background-color: var(--elevate);
+  color: var(--ink);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.6;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+}
+
+/* Safe area utilities */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

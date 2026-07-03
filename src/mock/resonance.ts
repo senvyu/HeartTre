@@ -1,0 +1,108 @@
+import type { ResonanceCard } from '../types';
+
+export const resonancePool: ResonanceCard[] = [
+  {
+    id: 'r1',
+    emotionId: 'calm',
+    nickname: '林间风',
+    avatarEmoji: '🍃',
+    distance: '3.2km',
+    content: '深夜的城市终于安静下来，窗外的雨声刚刚好。泡了一杯茶，觉得此刻的自己像一片慢慢舒展的叶子。',
+    time: '5分钟前',
+  },
+  {
+    id: 'r2',
+    emotionId: 'joy',
+    nickname: '星光收集者',
+    avatarEmoji: '⭐',
+    distance: '1.8km',
+    content: '今天下班路上看到了很美的晚霞，橙红色的天空像被温柔地拥抱过。突然觉得，生活里的小确幸就藏在这些不经意的瞬间里。',
+    time: '12分钟前',
+  },
+  {
+    id: 'r3',
+    emotionId: 'contemplation',
+    nickname: '深夜旅人',
+    avatarEmoji: '🌙',
+    distance: '4.6km',
+    content: '在想，人是不是越长大越学会了和孤独和平共处。不是不渴望联结，而是知道有些路只能自己走。但能在这样的夜晚，和陌生人分享一段心事，也算是一种温柔的相遇吧。',
+    time: '8分钟前',
+  },
+  {
+    id: 'r4',
+    emotionId: 'love',
+    nickname: '棉花糖云朵',
+    avatarEmoji: '☁️',
+    distance: '2.1km',
+    content: '想起了很久没联系的老朋友，那些一起走过的路还历历在目。虽然现在各自忙碌，但心里知道，有些人一直都在。',
+    time: '15分钟前',
+  },
+  {
+    id: 'r5',
+    emotionId: 'passion',
+    nickname: '追光的人',
+    avatarEmoji: '🔥',
+    distance: '5.3km',
+    content: '今天终于鼓起勇气提交了离职申请，要去做自己真正喜欢的事情了。心里既忐忑又兴奋，但更多的是一种「终于」的释然。',
+    time: '3分钟前',
+  },
+  {
+    id: 'r6',
+    emotionId: 'wonder',
+    nickname: '宇宙观察员',
+    avatarEmoji: '🪐',
+    distance: '2.9km',
+    content: '今晚的月亮特别圆，抬头看了很久。想到在这颗星球上，有多少人也在同时望着同一轮月亮呢？这种联结感真奇妙。',
+    time: '20分钟前',
+  },
+  {
+    id: 'r7',
+    emotionId: 'calm',
+    nickname: '鲸鱼之歌',
+    avatarEmoji: '🐋',
+    distance: '2.4km',
+    content: '今天在公园坐了很久，看湖水被风吹起涟漪。突然觉得很多事情急不得，就像四季更替，该来的总会来。',
+    time: '25分钟前',
+  },
+  {
+    id: 'r8',
+    emotionId: 'joy',
+    nickname: '橘子汽水',
+    avatarEmoji: '🍊',
+    distance: '3.7km',
+    content: '和好久不见的朋友视频聊天，笑到肚子痛。原来快乐可以这么简单，就是和喜欢的人说说话。',
+    time: '18分钟前',
+  },
+  {
+    id: 'r9',
+    emotionId: 'curiosity',
+    nickname: '书页间的风',
+    avatarEmoji: '📖',
+    distance: '1.2km',
+    content: '在读一本很有意思的书，里面说每个人都是一颗孤独的星球，但引力让我们彼此靠近。这个比喻好美。',
+    time: '32分钟前',
+  },
+  {
+    id: 'r10',
+    emotionId: 'contemplation',
+    nickname: '雨后彩虹',
+    avatarEmoji: '🌈',
+    distance: '4.1km',
+    content: '今天加班到很晚，走出大楼的时候发现下雨了。站在门口等雨停的那几分钟，心里出奇地平静。有时候，慢下来也挺好的。',
+    time: '45分钟前',
+  },
+  {
+    id: 'r11',
+    emotionId: 'love',
+    nickname: '温热的奶茶',
+    avatarEmoji: '🧋',
+    distance: '0.8km',
+    content: '收到了陌生人帮我扶门的善意，虽然只是小事，但温暖了我一整个晚上。希望这个人也能被温柔以待。',
+    time: '1小时前',
+  },
+];
+
+export const getRandomResonance = (excludeId?: string): ResonanceCard => {
+  const pool = excludeId ? resonancePool.filter(r => r.id !== excludeId) : resonancePool;
+  return pool[Math.floor(Math.random() * pool.length)];
+};
