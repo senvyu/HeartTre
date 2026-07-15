@@ -151,13 +151,13 @@ export function CityPage() {
       .attr('stroke-width', level === 'province' ? 0.4 : 0.6)
       .style('cursor', 'pointer')
       .style('transition', 'fill 0.2s, stroke-width 0.2s')
-      .on('mouseenter', function(event: MouseEvent, d: any) {
+      .on('mouseenter', function(_event: MouseEvent, d: any) {
         d3.select(this)
           .attr('stroke-width', (level === 'province' ? 0.4 : 0.6) * 2)
           .style('filter', 'url(#map-glow)');
         setHoveredFeature(d);
       })
-      .on('mousemove', function(event: MouseEvent, d: any) {
+      .on('mousemove', function(event: MouseEvent, _d: any) {
         if (svgRef.current && mapContainerRef.current) {
           const rect = svgRef.current.getBoundingClientRect();
           const containerRect = mapContainerRef.current.getBoundingClientRect();
@@ -198,7 +198,7 @@ export function CityPage() {
           .style('filter', 'none');
         setHoveredFeature(null);
       })
-      .on('click', (event: MouseEvent, d: any) => {
+      .on('click', (_event: MouseEvent, d: any) => {
         clickHandlerRef.current?.(d);
       });
   }, [getEmotionFill, getEmotionStroke]);
@@ -479,7 +479,7 @@ export function CityPage() {
   }, [displayLevel, currentProvince]);
 
   const stars = useMemo(
-    () => Array.from({ length: 80 }, (_, i) => ({
+    () => Array.from({ length: 80 }, () => ({
       cx: Math.random() * 100,
       cy: Math.random() * 100,
       r: Math.random() * 1.5 + 0.5,

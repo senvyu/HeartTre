@@ -21,10 +21,6 @@ const LetterContext = createContext<LetterContextType | null>(null);
 const STORAGE_KEY = 'hearttree_letters';
 const OPENED_KEY = 'hearttree_opened_letters';
 
-function parseDate(str: string): number {
-  return new Date(str.replace(/年|月/g, '/').replace(/日/g, '')).getTime();
-}
-
 function loadLetters(): LetterItem[] {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);

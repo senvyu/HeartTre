@@ -102,7 +102,6 @@ export class FlowEffect {
       
       // 贝塞尔曲线控制点
       const curveIntensity = this.options.curveIntensity ?? 80;
-      const targetY = this.options.targetY ?? this.height + 50;
       
       // 每个粒子有自己的微偏离轨迹
       const offsetX = random(-curveIntensity * 0.6, curveIntensity * 0.6);
